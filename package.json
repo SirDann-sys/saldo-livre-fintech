@@ -1,0 +1,17 @@
+{
+  "name": "saldo-livre-web",
+  "version": "1.0.0",
+  "description": "Saldo Livre — tela Visão geral da fintech em HTML, CSS e Tailwind CSS",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css"
+  },
+  "author": "Danilo – RM574245",
+  "license": "MIT",
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
