@@ -1,0 +1,364 @@
+/* =========================================================================
+   Saldo Livre — arquivo de entrada do Tailwind CSS (v4)
+   Gera o arquivo final ../dist/css/styles.css com o comando:
+     npm run build
+   O HTML usa apenas o CSS gerado na pasta dist, então a página abre
+   direto pelo arquivo .html, sem internet.
+   ========================================================================= */
+
+@import "tailwindcss";
+
+/* Tema escuro ativado pela classe .dark na tag <html> (botão do topo) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------
+   Fonte Inter (arquivos locais em dist/fonts — funciona sem internet)
+   ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/inter-latin-800-normal.woff2") format("woff2");
+}
+
+/* -------------------------------------------------------------------------
+   Identidade visual: cores, fonte, sombras e pontos de quebra
+   (mesmos valores do protótipo do Figma — Fase 2)
+   ------------------------------------------------------------------------- */
+@theme {
+  /* Fonte padrão */
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Cor principal da marca (botões, links, item ativo) */
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-brand-200: #c7cbfe;
+  --color-brand-300: #a5a9fc;
+  --color-brand-400: #8183f7;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+
+  /* Azul-noite do cartão principal e do tema escuro */
+  --color-navy-600: #3b3584;
+  --color-navy-700: #2e2970;
+  --color-navy-800: #28235f;
+  --color-navy-900: #1f1b4d;
+  --color-navy-950: #17143b;
+  --color-noite: #0f0d26;
+
+  /* Texto e fundo neutros */
+  --color-ink: #0f172a;
+  --color-canvas: #f5f6fa;
+
+  /* Semáforo do Saldo Livre */
+  --color-alerta: #e5484d;
+  --color-atencao: #f59e0b;
+  --color-seguro: #16a34a;
+
+  /* Categorias das contas fixas */
+  --color-cat-aluguel: #7c3aed;
+  --color-cat-mercado: #ea580c;
+  --color-cat-agualuz: #0ea5e9;
+  --color-cat-transporte: #1d4ed8;
+  --color-cat-internet: #0d9488;
+  --color-cat-celular: #64748b;
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-lift: 0 12px 32px -12px rgb(31 27 77 / 0.18);
+  --shadow-hero: 0 24px 48px -20px rgb(31 27 77 / 0.55);
+  --shadow-brand: 0 10px 24px -10px rgb(79 70 229 / 0.65);
+
+  /* Largura máxima do conteúdo */
+  --container-app: 90rem;
+
+  /* Ponto de quebra extra para notebooks de 1440px */
+  --breakpoint-hd: 90rem;
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink transition-colors duration-300 dark:bg-noite dark:text-slate-100;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-navy-950;
+  }
+
+  :focus-visible {
+    @apply outline-hidden ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-noite;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Componentes reutilizáveis da identidade visual (diretiva @apply)
+   ------------------------------------------------------------------------- */
+@layer components {
+  /* Ícones SVG no estilo traço (linha de 2px, cantos arredondados) */
+  .ico {
+    @apply shrink-0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Cartão padrão do sistema */
+  .card {
+    @apply rounded-3xl border border-slate-200/80 bg-white shadow-card transition duration-300 dark:border-white/10 dark:bg-navy-950;
+  }
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-lift dark:hover:border-brand-500/40 dark:hover:shadow-black/40;
+  }
+  .card-title {
+    @apply text-lg font-semibold tracking-tight text-ink sm:text-xl dark:text-white;
+  }
+
+  /* Textos */
+  .label-caps {
+    @apply text-xs font-semibold tracking-[0.14em] uppercase;
+  }
+  .money {
+    @apply font-bold tracking-tight whitespace-nowrap tabular-nums;
+  }
+  .texto-suave {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+  .texto-medio {
+    @apply text-slate-600 dark:text-slate-300;
+  }
+
+  /* Botões */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-[15px] font-semibold whitespace-nowrap text-white shadow-brand transition duration-200 hover:bg-brand-700 active:scale-[.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-[15px] font-semibold whitespace-nowrap text-ink shadow-card transition duration-200 hover:border-brand-200 hover:text-brand-700 active:scale-[.98] dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-brand-400 dark:hover:text-brand-200;
+  }
+  .btn-icon {
+    @apply relative grid size-10 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-white text-slate-600 shadow-card transition hover:border-brand-200 hover:text-brand-600 sm:size-11 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-brand-400 dark:hover:text-brand-200;
+  }
+
+  /* Menu lateral */
+  .nav-link {
+    @apply flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-ink dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white;
+  }
+  .nav-link-active {
+    @apply bg-brand-50 font-semibold text-brand-600 hover:bg-brand-50 hover:text-brand-600 dark:bg-brand-500/15 dark:text-brand-200 dark:hover:bg-brand-500/15 dark:hover:text-brand-200;
+  }
+
+  /* Barra inferior (celular) */
+  .tab-link {
+    @apply flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-medium text-slate-500 transition hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-200;
+  }
+  .tab-link-active {
+    @apply text-brand-600 dark:text-brand-300;
+  }
+
+  /* Etiquetas */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold;
+  }
+  .chip-neutro {
+    @apply bg-slate-100 font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300;
+  }
+  .chip-brand {
+    @apply bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-200;
+  }
+
+  /* Ícones em bolha e em bloco */
+  .icon-bubble {
+    @apply grid size-10 shrink-0 place-items-center rounded-full;
+  }
+  .icon-tile {
+    @apply grid size-14 shrink-0 place-items-center rounded-2xl;
+  }
+
+  /* Contador de notificações */
+  .badge-count {
+    @apply grid size-6 place-items-center rounded-full bg-alerta text-xs font-bold text-white;
+  }
+
+  /* Ponto de legenda */
+  .dot {
+    @apply inline-block size-2.5 shrink-0 rounded-full;
+  }
+
+  /* Linhas divisórias */
+  .linha {
+    @apply border-slate-200 dark:border-white/10;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Estilos próprios: gráficos de rosca, animações e "ocultar valores"
+   ------------------------------------------------------------------------- */
+
+/* Variável animável dos gráficos de rosca */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Gráfico de rosca feito só com CSS (conic-gradient + máscara) */
+.donut {
+  --p: var(--valor);
+  border-radius: 9999px;
+  background: conic-gradient(var(--cor) calc(var(--p) * 1%), var(--trilho) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--espessura)), #000 calc(100% - var(--espessura) + 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--espessura)), #000 calc(100% - var(--espessura) + 1px));
+  animation: donut-cresce 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* 26% da renda ainda livre — anel âmbar sobre fundo azul-noite */
+.donut-renda {
+  --valor: 26;
+  --cor: #f59e0b;
+  --trilho: #4f46e5;
+  --espessura: 5px;
+}
+
+/* 41% da meta da reserva de emergência */
+.donut-reserva {
+  --valor: 41;
+  --cor: #4f46e5;
+  --trilho: #eef0ff;
+  --espessura: 14px;
+}
+.dark .donut-reserva {
+  --cor: #818cf8;
+  --trilho: rgb(255 255 255 / 0.08);
+}
+
+@keyframes donut-cresce {
+  from {
+    --p: 0;
+  }
+}
+
+/* Barras que "enchem" da esquerda para a direita ao abrir a página */
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Entrada suave dos blocos */
+.reveal {
+  animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-1 { animation-delay: 0.05s; }
+.reveal-2 { animation-delay: 0.12s; }
+.reveal-3 { animation-delay: 0.19s; }
+.reveal-4 { animation-delay: 0.26s; }
+.reveal-5 { animation-delay: 0.33s; }
+.reveal-6 { animation-delay: 0.4s; }
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Marcador do semáforo pulsando de leve */
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0.55); }
+  70% { box-shadow: 0 0 0 10px rgb(245 158 11 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 0); }
+}
+
+/* Textura sutil de pontos no cartão principal */
+.hero-texture {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+}
+
+/* Segmentos da barra de categorias: os outros esmaecem quando uma linha da tabela está em foco */
+.barra-categorias.destacando .segmento:not(.ativo) {
+  opacity: 0.25;
+}
+.segmento {
+  transition: opacity 0.25s ease;
+}
+
+/* Modo "ocultar valores" (botão de olho, feito com JavaScript) */
+.valores-ocultos .money {
+  filter: blur(9px);
+  user-select: none;
+}
+.money {
+  transition: filter 0.3s ease;
+}
+
+/* Barra inferior do celular respeita a área segura (iPhone) */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Acessibilidade: quem prefere menos movimento não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
