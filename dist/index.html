@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Saldo Livre — visão geral das finanças de quem acabou de sair de casa: quanto dá para gastar por dia, contas a vencer e reserva de emergência.">
+  <meta name="theme-color" content="#1F1B4D">
+  <title>Visão geral · Saldo Livre</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="min-h-screen">
+
+  <!-- =====================================================================
+       MENU LATERAL (desktop, a partir de 1024px)
+       ===================================================================== -->
+  <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white px-5 pb-6 pt-8 lg:flex dark:border-white/10 dark:bg-navy-950" aria-label="Menu principal">
+    <a href="index.html" class="flex items-center gap-3 px-2">
+      <img src="images/logo.svg" alt="" class="size-11" width="44" height="44">
+      <span class="text-xl font-bold tracking-tight text-ink dark:text-white">Saldo Livre</span>
+    </a>
+
+    <nav class="mt-10 flex-1 overflow-y-auto">
+      <p class="label-caps px-4 text-slate-400">Menu</p>
+      <ul class="mt-3 space-y-1">
+        <li>
+          <a href="#" class="nav-link nav-link-active" aria-current="page">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Visão geral
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+            Contas e gastos
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg>
+            Recebimentos
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            Reserva e metas
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            Histórico
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+            Alertas
+            <span class="badge-count ml-auto" aria-label="2 alertas novos">2</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="label-caps mt-10 px-4 text-slate-400">Conta</p>
+      <ul class="mt-3 space-y-1">
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Meu perfil
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+            Configurações
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Resumo diário -->
+    <div class="rounded-3xl bg-linear-to-br from-brand-50 to-slate-50 p-5 ring-1 ring-brand-100 dark:from-brand-500/15 dark:to-white/5 dark:ring-brand-500/20">
+      <p class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <span class="dot bg-atencao"></span>
+        Seu Saldo Livre hoje
+      </p>
+      <p class="mt-2 text-ink dark:text-white"><strong class="money text-3xl">R$ 40,99</strong> <span class="text-slate-500 dark:text-slate-400">/dia</span></p>
+    </div>
+
+    <!-- Usuário -->
+    <div class="mt-5 flex items-center gap-2.5 border-t border-slate-200 pt-5 dark:border-white/10">
+      <span class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-700 dark:bg-brand-500/25 dark:text-brand-200">LA</span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-semibold text-ink dark:text-white">Lucas Andrade</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Conta gratuita</p>
+      </div>
+      <a href="#" class="grid size-9 shrink-0 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-alerta dark:text-slate-400 dark:hover:bg-white/5" aria-label="Sair da conta">
+        <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       ÁREA PRINCIPAL
+       ===================================================================== -->
+  <div class="lg:pl-64">
+
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-noite/80">
+      <div class="mx-auto flex max-w-app flex-wrap items-center gap-x-2 gap-y-3 px-4 py-3 sm:gap-3 sm:px-6 lg:flex-nowrap lg:px-10 lg:py-5">
+
+        <!-- Logo (só aparece sem o menu lateral) -->
+        <a href="index.html" class="flex items-center gap-2.5 lg:hidden">
+          <img src="images/logo.svg" alt="" class="size-9" width="36" height="36">
+          <span class="text-lg font-bold tracking-tight">Saldo Livre</span>
+        </a>
+
+        <!-- Busca -->
+        <form class="order-last w-full lg:order-none lg:w-auto lg:max-w-xl lg:flex-1" role="search" action="#">
+          <label for="busca" class="sr-only">Buscar contas, metas ou categorias</label>
+          <div class="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-2.5 ring-1 ring-transparent transition focus-within:bg-white focus-within:ring-brand-300 dark:bg-white/5 dark:focus-within:bg-white/10">
+            <svg class="ico size-5 text-slate-400" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="busca" type="search" placeholder="Buscar contas, metas ou categorias" class="w-full min-w-0 bg-transparent text-[15px] text-ink placeholder:text-slate-400 focus:outline-hidden dark:text-white">
+            <kbd class="hidden rounded-lg border border-slate-200 bg-white px-2 py-0.5 whitespace-nowrap font-sans text-xs text-slate-500 sm:inline-block dark:border-white/10 dark:bg-navy-950 dark:text-slate-400">Ctrl K</kbd>
+          </div>
+        </form>
+
+        <div class="ml-auto flex items-center gap-2 sm:gap-3">
+          <!-- Mês de referência -->
+          <label for="mes" class="sr-only">Mês de referência</label>
+          <div class="relative hidden sm:block">
+            <svg class="ico pointer-events-none absolute left-3 top-1/2 hidden size-5 sm:block -translate-y-1/2 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            <select id="mes" class="cursor-pointer appearance-none rounded-2xl border border-slate-200 bg-white py-2.5 pl-3 pr-8 text-[13px] font-semibold sm:pl-10 sm:pr-9 text-ink shadow-card transition hover:border-brand-200 sm:text-[15px] dark:border-white/10 dark:bg-navy-950 dark:text-white">
+              <option>Outubro 2026</option>
+              <option>Setembro 2026</option>
+              <option>Agosto 2026</option>
+            </select>
+            <svg class="ico pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <!-- Ocultar valores (JavaScript) -->
+          <button type="button" id="btn-ocultar" class="btn-icon" aria-pressed="false" aria-label="Ocultar valores" title="Ocultar valores" hidden>
+            <svg class="ico size-5 icone-mostrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="ico hidden size-5 icone-esconder" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+          </button>
+
+          <!-- Tema claro / escuro (JavaScript) -->
+          <button type="button" id="btn-tema" class="btn-icon" aria-pressed="false" aria-label="Ativar tema escuro" title="Alternar tema" hidden>
+            <svg class="ico size-5 dark:hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="ico hidden size-5 dark:block" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <!-- Notificações -->
+          <a href="#" class="btn-icon" aria-label="Notificações: 2 novas">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+            <span class="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-alerta text-[11px] font-bold text-white ring-2 ring-white dark:ring-noite">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-app px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
+
+      <!-- Cabeçalho da página -->
+      <section class="reveal reveal-1 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between" aria-labelledby="titulo">
+        <div>
+          <nav aria-label="Você está em">
+            <ol class="flex items-center gap-2 text-sm">
+              <li><a href="#" class="text-slate-500 transition hover:text-brand-600 dark:text-slate-400">Início</a></li>
+              <li aria-hidden="true">
+                <svg class="ico size-4 text-slate-400" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </li>
+              <li class="font-semibold text-brand-600 dark:text-brand-300" aria-current="page">Visão geral</li>
+            </ol>
+          </nav>
+          <h1 id="titulo" class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl dark:text-white">Olá, Lucas!</h1>
+          <p class="mt-1.5 text-slate-500 dark:text-slate-400">
+            <time datetime="2026-10-13">Terça-feira, 13 de outubro</time>
+            <span class="mx-1">·</span>faltam <strong class="font-semibold text-slate-700 dark:text-slate-200">18 dias</strong> para o mês fechar
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:flex">
+          <a href="#" class="btn-outline">
+            <svg class="ico size-5 text-seguro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg>
+            <span class="sm:hidden">Recebimento</span><span class="hidden sm:inline">Registrar recebimento</span>
+          </a>
+          <a href="#" class="btn-primary">
+            <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Nova despesa
+          </a>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           LINHA 1 — Saldo Livre + Próximos vencimentos
+           =============================================================== -->
+      <div class="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_27rem]">
+
+        <!-- Cartão principal: Saldo Livre -->
+        <section class="reveal reveal-2 relative isolate overflow-hidden rounded-4xl bg-navy-900 p-6 text-white shadow-hero dark:ring-1 dark:ring-white/10 sm:p-8 2xl:p-9" aria-labelledby="saldo-titulo">
+          <!-- brilhos decorativos -->
+          <div class="hero-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+          <div class="absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-brand-600/40 blur-3xl" aria-hidden="true"></div>
+          <div class="absolute -bottom-32 left-1/4 -z-10 size-72 rounded-full bg-atencao/10 blur-3xl" aria-hidden="true"></div>
+
+          <div class="flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+            <div>
+              <h2 id="saldo-titulo" class="label-caps text-brand-300">Saldo Livre de outubro</h2>
+              <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p class="money text-5xl sm:text-6xl">R$ 737,90</p>
+                <span class="chip bg-amber-100 text-amber-700">
+                  <span class="dot size-2 bg-atencao"></span>
+                  Atenção
+                </span>
+              </div>
+              <p class="mt-4 text-base text-brand-100/90 sm:text-lg">
+                Você pode gastar até <strong class="font-bold text-white">R$ 40,99 por dia</strong> nos próximos 18 dias.
+              </p>
+            </div>
+
+            <!-- Indicador 26% -->
+            <div class="flex shrink-0 items-center gap-4 self-start rounded-3xl bg-white/[.07] px-5 py-4 ring-1 ring-white/10 backdrop-blur-sm">
+              <div class="relative size-14">
+                <div class="donut donut-renda absolute inset-0" aria-hidden="true"></div>
+              </div>
+              <div>
+                <p class="text-lg font-bold leading-tight">26% da renda</p>
+                <p class="text-sm text-brand-200">ainda está livre</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Semáforo do Saldo Livre -->
+          <div class="mt-9" role="img" aria-label="Termômetro do Saldo Livre: 26% da renda livre, faixa de atenção (entre 20% e 50%).">
+            <div class="relative flex h-3 gap-1.5">
+              <span class="grow-x h-full basis-1/5 rounded-full bg-alerta/40"></span>
+              <span class="grow-x h-full basis-[30%] rounded-full bg-atencao"></span>
+              <span class="grow-x h-full basis-1/2 rounded-full bg-seguro/45"></span>
+              <span class="pulse-ring absolute left-[26%] top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-atencao bg-white"></span>
+            </div>
+            <div class="mt-3 flex gap-1.5 text-[11px] sm:text-sm">
+              <p class="basis-1/5 text-red-300">Alerta<span class="hidden sm:inline xl:hidden hd:inline"> · até 20%</span></p>
+              <p class="basis-[30%] font-semibold text-atencao">Atenção<span class="hidden sm:inline xl:hidden hd:inline"> · 20 a 50%</span></p>
+              <p class="basis-1/2 text-emerald-300">Seguro<span class="hidden sm:inline xl:hidden hd:inline"> · acima de 50%</span></p>
+            </div>
+          </div>
+
+          <!-- Como o Saldo Livre é calculado -->
+          <dl class="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-2 hd:grid-cols-4">
+            <div class="rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
+              <dt class="text-sm text-brand-200">Renda do mês</dt>
+              <dd class="money mt-1 text-lg 2xl:text-xl">R$ 2.800,00</dd>
+            </div>
+            <div class="rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
+              <dt class="text-sm text-brand-200"><span class="font-semibold text-brand-300" aria-hidden="true">−</span> Contas fixas</dt>
+              <dd class="money mt-1 text-lg 2xl:text-xl">R$ 1.962,10</dd>
+            </div>
+            <div class="rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
+              <dt class="text-sm text-brand-200"><span class="font-semibold text-brand-300" aria-hidden="true">−</span> Reserva</dt>
+              <dd class="money mt-1 text-lg 2xl:text-xl">R$ 100,00</dd>
+            </div>
+            <div class="rounded-2xl bg-brand-600 p-4 shadow-brand">
+              <dt class="text-sm text-brand-100"><span class="font-semibold text-white" aria-hidden="true">=</span> Saldo Livre</dt>
+              <dd class="money mt-1 text-lg 2xl:text-xl">R$ 737,90</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Próximos vencimentos -->
+        <section class="card reveal reveal-3 flex flex-col p-5 sm:p-7" aria-labelledby="venc-titulo">
+          <div class="flex items-center justify-between gap-4">
+            <h2 id="venc-titulo" class="card-title">Próximos vencimentos</h2>
+            <a href="#" class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-800 dark:text-brand-300">
+              <span class="whitespace-nowrap">Ver todas</span>
+              <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+
+          <ul id="lista-vencimentos" class="mt-3 flex-1 divide-y divide-slate-100 dark:divide-white/10">
+            <li class="item-busca flex items-center gap-3 py-4 sm:gap-3.5">
+              <span class="icon-tile size-11 bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Plano de celular</p>
+                <p class="mt-0.5 flex items-center gap-1.5 text-[13px] min-[380px]:whitespace-nowrap font-medium text-alerta">
+                  <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  Venceu há 3 dias · 10/10
+                </p>
+              </div>
+              <p class="money shrink-0">R$ 45,00</p>
+            </li>
+            <li class="item-busca flex items-center gap-3 py-4 sm:gap-3.5">
+              <span class="icon-tile size-11 bg-teal-50 text-teal-600 dark:bg-teal-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Internet fibra</p>
+                <p class="mt-0.5 flex items-center gap-1.5 text-[13px] min-[380px]:whitespace-nowrap font-medium text-orange-600">
+                  <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+                  Vence em 3 dias · 16/10
+                </p>
+              </div>
+              <p class="money shrink-0">R$ 99,90</p>
+            </li>
+            <li class="item-busca flex items-center gap-3 py-4 sm:gap-3.5">
+              <span class="icon-tile size-11 bg-sky-50 text-sky-600 dark:bg-sky-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Conta de luz</p>
+                <p class="mt-0.5 text-[13px] min-[380px]:whitespace-nowrap font-medium text-amber-600">Vence em 5 dias · 18/10</p>
+              </div>
+              <p class="money shrink-0">R$ 142,30</p>
+            </li>
+            <li class="item-busca flex items-center gap-3 py-4 sm:gap-3.5">
+              <span class="icon-tile size-11 bg-violet-50 text-violet-600 dark:bg-violet-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Aluguel</p>
+                <p class="mt-0.5 text-[13px] font-medium text-slate-500 min-[380px]:whitespace-nowrap dark:text-slate-400">Vence em 12 dias · 25/10</p>
+              </div>
+              <p class="money shrink-0">R$ 950,00</p>
+            </li>
+          </ul>
+
+          <p id="sem-resultado" class="mt-2 rounded-2xl border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400" hidden>Nenhuma conta encontrada para essa busca.</p>
+
+          <p class="mt-2 flex items-start gap-3 rounded-2xl bg-brand-50 p-4 text-sm font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
+            <svg class="ico mt-0.5 size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+            Você recebe um alerta 3 dias antes de cada vencimento, às 9h.
+          </p>
+        </section>
+      </div>
+
+      <!-- ===============================================================
+           LINHA 2 — Indicadores do mês
+           =============================================================== -->
+      <section class="mt-6" aria-labelledby="kpi-titulo">
+        <h2 id="kpi-titulo" class="sr-only">Resumo do mês</h2>
+        <ul class="grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+          <li class="card card-hover reveal reveal-3 p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-bubble bg-green-50 text-seguro dark:bg-green-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg>
+              </span>
+              <h3 class="font-medium text-slate-600 dark:text-slate-300">Recebimentos do mês</h3>
+            </div>
+            <p class="money mt-5 text-3xl">R$ 2.800,00</p>
+            <p class="mt-1 text-sm text-slate-400">Estágio + freela</p>
+          </li>
+          <li class="card card-hover reveal reveal-4 p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-bubble bg-red-50 text-alerta dark:bg-red-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              </span>
+              <h3 class="font-medium text-slate-600 dark:text-slate-300">Gastos do mês</h3>
+            </div>
+            <p class="money mt-5 text-3xl">R$ 1.818,40</p>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/5" aria-hidden="true">
+              <div class="grow-x h-full w-[65%] rounded-full bg-gradient-to-r from-orange-400 to-alerta"></div>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">65% da renda até agora</p>
+          </li>
+          <li class="card card-hover reveal reveal-5 p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-bubble bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              </span>
+              <h3 class="font-medium text-slate-600 dark:text-slate-300">Saldo do mês</h3>
+            </div>
+            <p class="money mt-5 text-3xl">R$ 981,60</p>
+            <p class="mt-1 text-sm text-slate-400">Recebido − gasto</p>
+          </li>
+          <li class="card card-hover reveal reveal-6 p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-bubble bg-violet-50 text-violet-600 dark:bg-violet-500/15">
+                <svg class="ico size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <h3 class="font-medium text-slate-600 dark:text-slate-300">Total guardado</h3>
+            </div>
+            <p class="money mt-5 text-3xl">R$ 2.865,00</p>
+            <p class="mt-1 text-sm text-slate-400">Reserva + metas</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===============================================================
+           LINHA 3 — Último gasto · Reserva · Contas por categoria
+           =============================================================== -->
+      <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+        <!-- Último gasto -->
+        <section class="card card-hover reveal reveal-4 flex flex-col p-6 sm:p-7" aria-labelledby="ultimo-titulo">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="ultimo-titulo" class="card-title">Último gasto</h2>
+            <span class="chip bg-slate-100 text-sm font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300">
+              <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Mercado
+            </span>
+          </div>
+
+          <div class="mt-7 flex items-center gap-4">
+            <span class="icon-tile size-16 bg-orange-50 text-orange-500 dark:bg-orange-500/15">
+              <svg class="ico size-7" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-lg font-semibold">Padaria Pão de Cada Dia</p>
+              <p class="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+                <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <time datetime="2026-10-13T08:12">Hoje, 08:12</time>
+              </p>
+            </div>
+          </div>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Detalhes do gasto">
+            <li class="chip bg-slate-50 font-medium text-slate-600 ring-1 ring-slate-100 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10">Pago no Pix</li>
+            <li class="chip bg-slate-50 font-medium text-slate-600 ring-1 ring-slate-100 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10">Débito em conta</li>
+            <li class="chip bg-amber-50 font-medium text-amber-700 ring-1 ring-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/20">− R$ 18,90 do Saldo Livre</li>
+          </ul>
+
+          <div class="mt-auto flex items-end justify-between gap-4 border-t border-slate-100 pt-6 dark:border-white/10">
+            <div>
+              <p class="text-sm text-slate-400">Valor</p>
+              <p class="money mt-1 text-3xl">R$ 18,90</p>
+            </div>
+            <a href="#" class="btn-outline px-4 py-2.5">
+              <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+              Editar
+            </a>
+          </div>
+        </section>
+
+        <!-- Reserva de emergência -->
+        <section class="card card-hover reveal reveal-5 flex flex-col p-6 sm:p-7" aria-labelledby="reserva-titulo">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="reserva-titulo" class="card-title">Reserva de emergência</h2>
+            <span class="chip bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+              <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              Automática
+            </span>
+          </div>
+
+          <div class="mt-6 flex flex-col items-center gap-6 sm:flex-row md:flex-col 2xl:flex-row">
+            <div class="relative grid size-36 shrink-0 place-items-center" role="img" aria-label="41% da meta da reserva atingida">
+              <div class="donut donut-reserva absolute inset-0" aria-hidden="true"></div>
+              <div class="text-center">
+                <p class="text-3xl font-bold tracking-tight">41%</p>
+                <p class="text-sm text-slate-400">da meta</p>
+              </div>
+            </div>
+            <div class="text-center sm:text-left md:text-center 2xl:text-left">
+              <p class="money text-3xl">R$ 1.240,00</p>
+              <p class="mt-1 text-slate-500 dark:text-slate-400">de R$ 3.000,00 guardados</p>
+              <p class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-300">
+                <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                + R$ 100,00 todo dia 5
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-auto pt-6">
+            <p class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 px-4 py-3.5 text-sm ring-1 ring-slate-100 dark:bg-white/5 dark:ring-white/10">
+              <span class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                Próximo depósito
+              </span>
+              <strong class="font-semibold text-ink dark:text-white">05/11 · R$ 100,00</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- Contas fixas por categoria -->
+        <section class="card card-hover reveal reveal-6 p-6 sm:p-7 md:col-span-2 xl:col-span-1" aria-labelledby="cat-titulo">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="cat-titulo" class="card-title">Contas fixas por categoria</h2>
+            <p class="money text-slate-400">R$ 1.962,10</p>
+          </div>
+
+          <!-- barra empilhada -->
+          <div id="barra-categorias" class="barra-categorias grow-x mt-6 flex h-3.5 gap-1 overflow-hidden rounded-full" aria-hidden="true">
+            <span class="segmento h-full w-[48.4%] rounded-l-full bg-cat-aluguel" data-cat="aluguel"></span>
+            <span class="segmento h-full w-[24.5%] bg-cat-mercado" data-cat="mercado"></span>
+            <span class="segmento h-full w-[10.8%] bg-cat-agualuz" data-cat="agualuz"></span>
+            <span class="segmento h-full w-[9%] bg-cat-transporte" data-cat="transporte"></span>
+            <span class="segmento h-full w-[5.1%] bg-cat-internet" data-cat="internet"></span>
+            <span class="segmento h-full flex-1 rounded-r-full bg-cat-celular" data-cat="celular"></span>
+          </div>
+
+          <table class="mt-5 w-full text-[15px]">
+            <caption class="sr-only">Contas fixas de outubro por categoria, com percentual e valor</caption>
+            <thead class="sr-only">
+              <tr><th scope="col">Categoria</th><th scope="col">Percentual</th><th scope="col">Valor</th></tr>
+            </thead>
+            <tbody>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="aluguel">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-aluguel"></span>Aluguel</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">48%</td>
+                <td class="money py-2 pl-4 text-right">R$ 950,00</td>
+              </tr>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="mercado">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-mercado"></span>Mercado</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">24%</td>
+                <td class="money py-2 pl-4 text-right">R$ 480,00</td>
+              </tr>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="agualuz">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-agualuz"></span>Água/Luz</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">11%</td>
+                <td class="money py-2 pl-4 text-right">R$ 211,20</td>
+              </tr>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="transporte">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-transporte"></span>Transporte</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">9%</td>
+                <td class="money py-2 pl-4 text-right">R$ 176,00</td>
+              </tr>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="internet">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-internet"></span>Internet</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">5%</td>
+                <td class="money py-2 pl-4 text-right">R$ 99,90</td>
+              </tr>
+              <tr class="linha-categoria item-busca transition-colors hover:bg-slate-50 dark:hover:bg-white/5" data-cat="celular">
+                <th scope="row" class="py-2 text-left font-normal text-slate-600 dark:text-slate-300"><span class="flex items-center gap-3"><span class="dot bg-cat-celular"></span>Celular</span></th>
+                <td class="py-2 text-right tabular-nums text-slate-400">2%</td>
+                <td class="money py-2 pl-4 text-right">R$ 45,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <footer class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-6 text-sm text-slate-400 sm:flex-row dark:border-white/10">
+        <p>© 2026 Saldo Livre · Seu primeiro lar, sem sustos no fim do mês.</p>
+        <p class="flex items-center gap-1.5">
+          <svg class="ico size-4" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Seus dados protegidos conforme a LGPD
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       BARRA DE NAVEGAÇÃO INFERIOR (celular e tablet)
+       ===================================================================== -->
+  <nav class="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-2 pt-2 backdrop-blur-md lg:hidden dark:border-white/10 dark:bg-noite/95" aria-label="Navegação rápida">
+    <ul class="mx-auto flex max-w-lg items-end justify-between">
+      <li class="flex flex-1">
+        <a href="#" class="tab-link tab-link-active" aria-current="page">
+          <svg class="ico size-6" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Início
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="tab-link">
+          <svg class="ico size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+          Contas
+        </a>
+      </li>
+      <li class="flex flex-1 justify-center">
+        <a href="#" class="-mt-7 grid size-14 place-items-center rounded-2xl bg-brand-600 text-white shadow-brand ring-4 ring-canvas transition hover:bg-brand-700 dark:ring-noite" aria-label="Nova despesa">
+          <svg class="ico size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="tab-link">
+          <svg class="ico size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          Metas
+        </a>
+      </li>
+      <li class="flex flex-1">
+        <a href="#" class="tab-link">
+          <svg class="ico size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Perfil
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+</body>
+</html>
